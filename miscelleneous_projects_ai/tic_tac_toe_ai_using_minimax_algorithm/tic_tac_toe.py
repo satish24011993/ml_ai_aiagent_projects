@@ -48,7 +48,6 @@ def minimax(board, depth, is_maximizing):
                 board[i] = 'O'  # AI makes a move
                 best_score = max(best_score, minimax(board, depth + 1, False)) # False as next move is by Human
                 board[i] = ' ' # Undo move
-        print('minimax best score',best_score)
         return best_score
     else: # Human's turn
         best_score = float('inf')
@@ -85,7 +84,7 @@ def play_game():
 
         # Player move
         player_move = int(input("Enter your move (1-9): ")) - 1
-        if board[player_move] != ' ':
+        if board[player_move] != ' ' or player_move < 0 or player_move > 8:
             print("Invalid move! Try again.")
             continue
         board[player_move] = 'X'
